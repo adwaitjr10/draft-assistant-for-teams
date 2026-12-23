@@ -29,7 +29,7 @@
   "devDependencies": {
     "@stylistic/eslint-plugin": "^6.1.0",
     "@types/chrome": "^0.3.10",
-    "@types/node": "^22.20.8",
+    "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "happy-dom": "^21.0.4",
