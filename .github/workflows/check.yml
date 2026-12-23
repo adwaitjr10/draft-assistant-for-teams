@@ -1,0 +1,40 @@
+name: Check
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    name: Lint, types, tests and build
+    # The helper is for macOS, and some tests check macOS paths.
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      # esbuild needs its own install step to select the binary for this system.
+      - run: npm rebuild esbuild
+      - run: npm run check
+      - run: npm run build
+
+  dependencies:
+    name: New dependencies
+    # Needs GitHub's dependency graph, which private repositories may not have.
+    if: github.event_name == 'pull_request' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: moderate
+          deny-licenses: GPL-2.0-only, GPL-3.0-only, AGPL-3.0-only, GPL-2.0-or-later, GPL-3.0-or-later, AGPL-3.0-or-later

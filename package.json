@@ -1,0 +1,40 @@
+{
+  "name": "teams-draft-assistant",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Drafts Microsoft Teams replies with a local AI agent. You review and send them yourself.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "npm run check:no-send && npm run typecheck && node scripts/build.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.host.json",
+    "check:no-send": "node scripts/check-no-send.mjs",
+    "test": "vitest run",
+    "install-host": "sh scripts/install-host.sh",
+    "uninstall-host": "sh scripts/uninstall-host.sh",
+    "verify-agents": "node scripts/build.mjs && node dist/host/index.mjs --verify-agents",
+    "allow-chat": "node scripts/allow-chat.mjs",
+    "lint": "eslint .",
+    "check": "npm run check:no-send && npm run lint && npm run typecheck && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "fflate": "^0.8.4",
+    "unpdf": "^3.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^22.20.8",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.17.0",
+    "happy-dom": "^21.0.4",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}

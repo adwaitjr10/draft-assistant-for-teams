@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Teams Draft Assistant",
+  "version": "0.1.0",
+  "description": "Drafts Teams replies with a local agent. Sends only in chats where you turn on automatic replies.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA7yFAPdBUHOlGk/YXB4uXzWm0Yx3+5p8Zv/Q5CslcXyjeP/DYj1miczn+/OE/HgPn8i2oNk3sTuHYm4Q/JSV+GAAid0gVnlXB8zf48NolHVeVsvfpU0bc3eJaHp8J8W7RHyEQOhv9Iv2D5jIfP3kWKEIsKtgYu88OpnXNpFnQtBu5q5kQiK77+YjdiQ6QM7mhek0p8KmHWLLfDYpyAvdlN9SKBx56usPq9DcQ1/y+MU/aUUXiwz5rkbtI6+tR70PHEeXF1kB8f5pu88fLpUwCcwhUSUag+D8/zu4KqjnLVODxS7qs0tM5AtDejiBB3LpGlw/PHFKV8s9LYKaQ2EN7xwIDAQAB",
+  "permissions": [
+    "nativeMessaging",
+    "storage",
+    "notifications"
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "options_ui": {
+    "page": "options/options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://teams.cloud.microsoft/*",
+        "https://teams.microsoft.com/*"
+      ],
+      "js": [
+        "content/content-script.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "draft-reply": {
+      "suggested_key": {
+        "default": "Alt+Shift+D",
+        "mac": "Alt+Shift+D"
+      },
+      "description": "Draft a reply in the current Teams chat"
+    }
+  }
+}

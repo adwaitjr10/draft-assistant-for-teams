@@ -1,0 +1,31 @@
+name: Bug
+description: Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please leave out real messages, names, chat IDs and company data. Everything here is public.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to repeat it
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: macOS 26, Brave 1.101, Node 22.23, Claude Code 2.1.355
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Message in the panel, or lines from the log
+      description: "Log: ~/Library/Logs/teams-draft-assistant/host.log. It holds no message text, but check it first."

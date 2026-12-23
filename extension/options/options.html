@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="../icons/icon-32.png" />
+    <title>Teams Draft Assistant – Settings</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'" />
+    <style>
+      :root { --brand: #4f46e5; --brand-hover: #4338ca; --border: #e3e5ef; --muted: #646880; --danger: #c4314b; }
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; color: #1f2130; background: #f6f7fb; }
+      header { display: flex; align-items: center; gap: 12px; background: linear-gradient(120deg, #6d5df0, #3f37c9); color: #fff; padding: 16px 32px; font-size: 18px; font-weight: 600; }
+      header img { width: 36px; height: 36px; border-radius: 9px; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+      .folder-row { display: grid; grid-template-columns: 150px 1fr auto; gap: 8px; margin-bottom: 8px; }
+      main { max-width: 880px; margin: 24px auto; padding: 0 16px; display: grid; gap: 16px; }
+      section { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 20px 24px; }
+      h2 { margin: 0 0 12px; font-size: 16px; }
+      label { display: block; font-weight: 600; margin: 12px 0 4px; }
+      .hint { color: var(--muted); font-size: 12px; font-weight: 400; }
+      input, select, textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #d1d1d1; border-radius: 4px; background: #fff; }
+      .check { display: flex; align-items: center; gap: 8px; }
+      .check input { width: auto; }
+      textarea { min-height: 64px; resize: vertical; }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--brand); outline-offset: -1px; }
+      .actions { display: flex; gap: 8px; margin-top: 16px; }
+      button { font: inherit; padding: 8px 16px; border-radius: 4px; border: 1px solid #d1d1d1; background: #fff; cursor: pointer; }
+      button:hover { background: #f5f5f5; }
+      button.primary { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; }
+      button.primary:hover { background: var(--brand-hover); }
+      button.danger { color: var(--danger); }
+      .message { margin-top: 12px; padding: 8px 12px; border-radius: 4px; display: none; }
+      .message.error { display: block; background: #fdf3f4; color: var(--danger); }
+      .message.ok { display: block; background: #f1faf1; color: #107c10; }
+      .agents { display: flex; gap: 12px; flex-wrap: wrap; }
+      .agent { border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; min-width: 220px; }
+      .badge { display: inline-block; font-size: 12px; padding: 0 6px; border-radius: 10px; margin-left: 6px; }
+      .badge.ok { background: #e7f4e7; color: #107c10; }
+      .badge.warn { background: #fff4ce; color: #8a6d00; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+      th { color: var(--muted); font-weight: 600; font-size: 12px; }
+      td.path { white-space: pre-line; }
+      td.path, td.id { font-family: ui-monospace, Menlo, monospace; font-size: 12px; overflow-wrap: anywhere; }
+      td.buttons { white-space: nowrap; text-align: right; }
+      td.buttons button { padding: 4px 10px; }
+      .empty { color: var(--muted); }
+      code { background: #f0f0f0; padding: 1px 4px; border-radius: 3px; }
+    </style>
+  </head>
+  <body>
+    <header><img src="../icons/logo.svg" alt="" />Draft Assistant – Settings</header>
+    <main>
+      <section>
+        <h2>Agents</h2>
+        <div id="agents" class="agents"><span class="empty">Loading…</span></div>
+        <p class="hint">Agents are checked with <code>npm run verify-agents</code>. An agent that changed since its last check is not used.</p>
+      </section>
+
+      <section>
+        <h2 id="form-title">Add a chat</h2>
+        <form id="chat-form" autocomplete="off">
+          <label for="chat-id">Chat ID <span class="hint">– filled in when you open Settings from a Teams chat</span></label>
+          <input id="chat-id" required maxlength="300" />
+
+          <label for="label">What is this chat about? <span class="hint">– the agent reads this as context</span></label>
+          <textarea id="label" maxlength="500" placeholder="Release patching support. Questions about patch status, failures, rollout, SQL on the patch database."></textarea>
+
+          <label id="folders-label">Folders <span class="hint">– optional, up to 5; without one, only general questions are answered. The short name is shown in sources, e.g. code/src/app.ts</span></label>
+          <div id="folders" role="group" aria-labelledby="folders-label"></div>
+          <button type="button" id="add-folder">Add folder</button>
+          <p class="hint">Finder: select the folder, hold Option, right-click → “Copy … as Pathname”. Word, Excel, PowerPoint, PDF, draw.io and image files are read too. Secret files (.env, keys, credentials), folders named “original” and names in “blockedNames” of the config file are never read.</p>
+
+          <label class="check"><input type="checkbox" id="task-updates" />Task updates <span class="hint">– when someone asks for your progress, answer from your own git commits in these folders</span></label>
+          <label class="check"><input type="checkbox" id="read-images" />Read images <span class="hint">– images in the message you quote go to the agent; anything visible in them (passwords, customer data) cannot be hidden</span></label>
+
+          <label for="reply-mode">When someone @mentions you <span class="hint">– only while this chat is open in a Teams tab; @everyone does not count</span></label>
+          <select id="reply-mode">
+            <option value="draft">Do nothing: I press Draft reply myself</option>
+            <option value="auto-draft">Prepare a draft and notify me; I send it</option>
+            <option value="auto-reply">Reply automatically, without my review</option>
+          </select>
+          <p class="hint">Automatic replies go out in your name after a 30-second countdown, marked “[Your name Bot · automatic reply]” with the source file. Only confident answers with a checked source are sent, at most 5 an hour; everything else stays a draft. Anyone in the chat can then get answers from these folders by mentioning you, so do not use this in chats with clients or outsiders.</p>
+
+          <label for="agent">Agent</label>
+          <select id="agent"></select>
+
+          <div class="actions">
+            <button type="submit" class="primary">Save</button>
+            <button type="button" id="reset">Clear</button>
+          </div>
+          <div id="form-message" class="message"></div>
+        </form>
+      </section>
+
+      <section>
+        <h2>Chats</h2>
+        <div id="chats"><span class="empty">Loading…</span></div>
+      </section>
+
+      <section>
+        <h2>Recent @mentions</h2>
+        <ul id="mention-records" class="hint"></ul>
+      </section>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

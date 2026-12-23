@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <defs>
+    <linearGradient id="tda-gradient" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7c6cf6"/>
+      <stop offset="1" stop-color="#3f37c9"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="url(#tda-gradient)"/>
+  <path d="M14 10h20a6 6 0 0 1 6 6v11a6 6 0 0 1-6 6H23l-8 7v-7h-1a6 6 0 0 1-6-6V16a6 6 0 0 1 6-6z" fill="#fff"/>
+  <path d="M24 13c1 5.2 3.3 7.5 8.500 8.500C27.300 22.500 25 24.800 24 30c-1-5.200-3.300-7.500-8.500-8.500C20.700 20.500 23 18.200 24 13z" fill="#4f46e5"/>
+</svg>
